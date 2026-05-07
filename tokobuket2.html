@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florist Serenity - Toko Buket Bunga Premium</title>
+    <style>
+        /* Dasar & Tipografi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fffafb;
+            color: #444;
+        }
+
+        /* Navigasi */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #fff;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d63384;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d63384;
+        }
+
+        /* Beranda (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .btn-main {
+            padding: 12px 35px;
+            background: #d63384;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background: #b02a6b;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.4);
+        }
+
+        /* Seksi Umum */
+        section {
+            padding: 100px 8% 60px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        /* Produk */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .price {
+            color: #d63384;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Pesanan & Hubungi Kami (Form) */
+        .container-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Shopping Cart */
+        .cart-icon {
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #d63384;
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #d63384;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 10px;
+            background: #d63384;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-add-cart:hover {
+            background: #b02a6b;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1001;
+        }
+
+        .modal-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            z-index: 1002;
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        /* Cart Items */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .item-detail {
+            flex: 1;
+        }
+
+        .item-detail h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .item-detail p {
+            font-size: 0.9rem;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 20px;
+        }
+
+        .qty-btn {
+            background: #ddd;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .qty-btn:hover {
+            background: #999;
+        }
+
+        .btn-remove {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-remove:hover {
+            background: #ee5a52;
+        }
+
+        /* Checkout */
+        .checkout-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .total-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d63384;
+            text-align: right;
+            margin: 20px 0;
+        }
+
+        .payment-options {
+            margin: 20px 0;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #d63384;
+            background: #fdf2f7;
+        }
+
+        .payment-option input {
+            margin-right: 10px;
+        }
+
+        .payment-option label {
+            flex: 1;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background: #218838;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-cart p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #333;
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+            /* Floating WhatsApp Button */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .wa-float-tooltip {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            background: #333;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .wa-float:hover + .wa-float-tooltip {
+            opacity: 1;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Admin info in modal */
+        .admin-info {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #25D366;
+            font-size: 0.9rem;
+        }
+
+        .admin-info strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+      
+        <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#pesan">Pesan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li style="cursor: pointer;" onclick="bukaCart()">
+                <span class="cart-icon">
+                    🛒
+                    <span class="cart-badge" id="cartCount">0</span>
+                </span>
+            </li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src=https://i.ibb.co.com/Rpkn6Vk6/Chat-GPT-Image-5-Mei-2026-11-56-09.png"alt="Floria Bouquet Logo" style="width: 200px; height: auto; margin-bottom: 20px; border-radius: 50%; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+            <h1>Momen Spesial dengan Bunga Pilihan</h1>
+            <p style="margin-bottom: 30px;">Ekspresikan perasaanmu lewat keindahan buket kami.</p>
+            <a href="#produk" class="btn-main">Lihat Katalog</a>
+        </div>
+    </section>
+
+    
+
+    <section id="produk">
+        <h2>Koleksi Buket Kami</h2>
+        <div class="product-grid">
+            <div class="card" data-name="Classic Red Rose" data-price="250000">
+                <img src="https://i.ibb.co.com/PsFpMGnn/product-juliet-love-800x.jpg" alt="Rose Bouquet">
+                <div class="card-info">
+                    <h3>Classic Red Rose</h3>
+                    <p>Mawar merah premium untuk cinta sejati.</p>
+                    <span class="price">Rp 250.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Classic Red Rose', 250000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Sweet Pastel Tulip" data-price="350000">
+                <img src="https://i.ibb.co.com/60XJ0mZ0/Screenshot-20260409-113406.jpg" alt="Tulip Bouquet">
+                <div class="card-info">
+                    <h3>Sweet Pastel Tulip</h3>
+                    <p>Kombinasi tulip lembut yang menenangkan.</p>
+                    <span class="price">Rp 350.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Sweet Pastel Tulip', 350000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Sunny Day Bouquet" data-price="180000">
+                <img src="https://i.ibb.co.com/xSTWNGFm/Screenshot-20260409-113314.jpg" alt="Sun Flower">
+                <div class="card-info">
+                    <h3>Sunny Day Bouquet</h3>
+                    <p>Bunga matahari ceria.</p>
+                    <span class="price">Rp 180.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Sunny Day Bouquet', 180000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Orchid Elegance" data-price="450000">
+                <img src="https://i.ibb.co.com/gMmLNR8F/h-MPLU3tg-Kw2800huqv-DEc-No-OIf8-T3m-KVvcb-Iw-KJh-VWV-wo-MA72-K0-Z3-Qfs9o-Id8hy-XXqr-Of-Ep-U57-7ps-O9i-H.jpg" alt="Orchid Elegance">
+                <div class="card-info">
+                    <h3>Orchid Elegance</h3>
+                    <p>Orkid ungu premium yang elegan dan tahan lama, sempurna untuk acara formal.</p>
+                    <span class="price">Rp 450.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Orchid Elegance', 450000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Cherry Blossom Romance" data-price="380000">
+                <img src="https://i.ibb.co.com/93mD9v9Q/OLKxa7zmm-Vn-E9-Kvj-Dxpx-Gg1-Izy-B9-Wd4dba-NHpn-Vr-WYhfe-H0-QPShd-No-UPvb3h-JDz-Owb-Vf-Lc-H0-Ed0-Ln-Zji0t.jpg" alt="Cherry Blossom">
+                <div class="card-info">
+                    <h3>Cherry Blossom Romance</h3>
+                    <p>Bunga sakura pink lembut dengan baby breath, ideal untuk hadiah romantis.</p>
+                    <span class="price">Rp 380.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Cherry Blossom Romance', 380000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Lily Love" data-price="420000">
+                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=500&q=60" alt="White Lily">
+                <div class="card-info">
+                    <h3>Lily Love</h3>
+                    <p>Bunga lily putih yang anggun, berkualitas premium dengan aroma wangi yang menenangkan.</p>
+                    <span class="price">Rp 420.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Lily Love', 420000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Gerbera Rainbow" data-price="290000">
+                <img src="https://i.ibb.co.com/DPy6VRfV/yr8wx0-EVH581t-FTK8gts-Jjgu-XHuv-NT62-Yvm-GDPDg-Qr-Xn-GMSQg-AYc-Ja-LRN1zeq-AYf-Vocg3t-Bi-Jo-Znu9-Ei-R5k.jpg" alt="Gerbera Rainbow">
+                <div class="card-info">
+                    <h3>Gerbera Rainbow</h3>
+                    <p>Kombinasi gerbera warna-warni yang cerah, menciptakan suasana ceria dan bahagia.</p>
+                    <span class="price">Rp 290.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Gerbera Rainbow', 290000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Peony Romance" data-price="500000">
+                <img src="https://i.ibb.co.com/356HpcM3/kd-Vb-Wkd-WU5-SPL7-QLn-Yni3-Szc-Bo6w-Gr-F-X3o-YUx7-Mh-Wko6k-Kd-QYg-T-mtft-K2-ABqknhwbka8q6-NVBm0-R2h-Oea3-Cv.jpg" alt="Peony Romance">
+                <div class="card-info">
+                    <h3>Peony Romance</h3>
+                    <p>Bunga peony pink mewah yang full bloom, sangat cocok untuk wedding dan anniversary.</p>
+                    <span class="price">Rp 500.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Peony Romance', 500000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+            <div class="card" data-name="Mixed Garden Bouquet" data-price="320000">
+                <img src="https://i.ibb.co.com/Wv5hBRrL/AABWMo-3bffn-O0-M9-Xbjn-W9-M8a-Ujdgtphf-NWWSy-Umy-Qo-T-z-NJf-A6i-COEKxl-MTj-Oizybp-Fa-DQp1-RJmp-SR180-Mv.jpg" alt="Mixed Garden">
+                <div class="card-info">
+                    <h3>Mixed Garden Bouquet</h3>
+                    <p>Perpaduan sempurna berbagai bunga pilihan dengan warna-warna harmonis yang cantik.</p>
+                    <span class="price">Rp 320.000</span>
+                    <button type="button" class="btn-add-cart" onclick="tambahKeKeranjang('Mixed Garden Bouquet', 320000)">+ Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Keranjang -->
+    <div id="cartModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="tutupCart()">&times;</span>
+            <h2>🛒 Keranjang Belanja Anda</h2>
+            <div id="cartItems"></div>
+            <div id="cartEmpty" class="empty-cart" style="display:none;">
+                <p>Keranjang Anda kosong</p>
+                <button class="btn-main" onclick="tutupCart()">Lanjut Belanja</button>
+            </div>
+            <div id="checkoutSection" style="display:none;">
+                <div class="admin-info">
+                    <strong>📞 Admin WhatsApp:</strong> 0857-3828-1679<br>
+                    <small>Pesanan akan langsung dikirim ke WhatsApp Admin. Silakan chat untuk konfirmasi pembayaran.</small>
+                </div>
+                <div class="checkout-section">
+                    <div class="total-price">
+                        Total: <span id="totalPrice">Rp 0</span>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: bold;">📦 Informasi Pengiriman</label>
+                        <input type="text" id="nameInput" placeholder="Nama Lengkap" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <input type="text" id="phoneInput" placeholder="Nomor WhatsApp (misal: 085738281679)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        <textarea id="addressInput" rows="3" placeholder="Alamat Pengiriman" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+                    </div>
+
+                    <div class="payment-options">
+                        <label style="display: block; margin-bottom: 15px; font-weight: bold;">💳 Pilih Metode Pembayaran</label>
+                        
+                        <div class="payment-option">
+                            <input type="radio" id="cod" name="payment" value="cod" checked>
+                            <label for="cod">💵 COD (Cash on Delivery) - Bayar saat barang diterima</label>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="transfer" name="payment" value="transfer">
+                            <label for="transfer">🏦 Transfer Bank</label>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="ewallet" name="payment" value="ewallet">
+                            <label for="ewallet">📱 E-Wallet (GCash, Dana, OVO, LinkAja, Gopay)</label>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="qris" name="payment" value="qris">
+                            <label for="qris">📲 QRIS Scan</label>
+                        </div>
+
+                        <div class="payment-option">
+                            <input type="radio" id="cc" name="payment" value="cc">
+                            <label for="cc">💳 Kartu Kredit/Debit</label>
+                        </div>
+                    </div>
+
+                    <button class="btn-checkout" onclick="prosesPembayaran()">✓ Lanjutkan ke Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 10px;"><strong>Florist Serenity</strong> - Toko Buket Bunga Premium</p>
+        <p style="margin-bottom: 15px;">📱 WhatsApp: <a href="https://wa.me/6285738281679" style="color: #25D366; text-decoration: none; font-weight: bold;" target="_blank">0857-3828-1679</a></p>
+        <p>&copy; 2026 Florist Serenity. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Shopping Cart Data
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Update Cart Display
+        function updateCartDisplay() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartEmpty = document.getElementById('cartEmpty');
+            const checkoutSection = document.getElementById('checkoutSection');
+            const cartCount = document.getElementById('cartCount');
+
+            cartCount.textContent = cart.length;
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '';
+                cartEmpty.style.display = 'block';
+                checkoutSection.style.display = 'none';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            checkoutSection.style.display = 'block';
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                html += `
+                    <div class="cart-item">
+                        <div class="item-detail">
+                            <h4>${item.name}</h4>
+                            <p>Rp ${item.price.toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="item-qty">
+                            <button class="qty-btn" onclick="kurangiQty(${index})">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="tambahQty(${index})">+</button>
+                        </div>
+                        <div style="text-align: right; min-width: 100px;">
+                            <p style="margin-bottom: 10px;">Rp ${subtotal.toLocaleString('id-ID')}</p>
+                            <button class="btn-remove" onclick="hapusDariKeranjang(${index})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartItemsDiv.innerHTML = html;
+            document.getElementById('totalPrice').textContent = 'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        // Tambah ke Keranjang
+        function tambahKeKeranjang(nama, harga) {
+            const existingItem = cart.find(item => item.name === nama);
+
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                cart.push({
+                    name: nama,
+                    price: harga,
+                    qty: 1
+                });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+            bukaCart();
+            alert('✓ ' + nama + ' ditambahkan ke keranjang!');
+        }
+
+        // Tambah Qty
+        function tambahQty(index) {
+            cart[index].qty++;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        // Kurangi Qty
+        function kurangiQty(index) {
+            if (cart[index].qty > 1) {
+                cart[index].qty--;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        // Hapus dari Keranjang
+        function hapusDariKeranjang(index) {
+            if (confirm('Hapus item ini dari keranjang?')) {
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+            }
+        }
+
+        // Buka Modal Keranjang
+        function bukaCart() {
+            document.getElementById('cartModal').style.display = 'block';
+            updateCartDisplay();
+        }
+
+        // Tutup Modal Keranjang
+        function tutupCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Konfigurasi Nomor WhatsApp Admin
+        const ADMIN_WHATSAPP = "6285738281679";
+
+        // Proses Pembayaran
+        function prosesPembayaran() {
+            const nama = document.getElementById('nameInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            const alamat = document.getElementById('addressInput').value.trim();
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+
+            if (!nama || !phone || !alamat) {
+                alert('⚠️ Mohon lengkapi semua informasi pengiriman!');
+                return;
+            }
+
+            if (phone.length < 10) {
+                alert('⚠️ Nomor WhatsApp tidak valid!');
+                return;
+            }
+
+            // Generate order details
+            let orderDetails = `*PESANAN BARU - FLORIST SERENITY* 🌹\n\n`;
+            orderDetails += `📝 *Nama Pemesan:* ${nama}\n`;
+            orderDetails += `📱 *Nomor WhatsApp:* ${phone}\n`;
+            orderDetails += `📍 *Alamat Pengiriman:* ${alamat}\n\n`;
+            orderDetails += `*=== DETAIL PESANAN ===*\n`;
+
+            let total = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                orderDetails += `• ${item.name}\n`;
+                orderDetails += `  Harga: Rp ${item.price.toLocaleString('id-ID')} x ${item.qty}\n`;
+                orderDetails += `  Subtotal: Rp ${subtotal.toLocaleString('id-ID')}\n\n`;
+            });
+
+            orderDetails += `*💰 TOTAL: Rp ${total.toLocaleString('id-ID')}*\n\n`;
+            orderDetails += `*Metode Pembayaran:* ${getPaymentMethodName(paymentMethod)}\n`;
+
+            // Show payment info based on method
+            let paymentInfo = '';
+            switch(paymentMethod) {
+                case 'cod':
+                    paymentInfo = '\n💵 *COD - Bayar saat barang diterima*';
+                    break;
+                case 'transfer':
+                    paymentInfo = '\n🏦 *Transfer Bank*\nMohon kirimkan data rekening untuk pembayaran.';
+                    break;
+                case 'ewallet':
+                    paymentInfo = '\n📱 *E-Wallet (Dana, OVO, LinkAja, Gopay, ShopeePay)*\nMohon kirimkan nomor/QR e-wallet untuk pembayaran.';
+                    break;
+                case 'qris':
+                    paymentInfo = '\n📲 *QRIS Scan*\nMohon kirimkan QRIS untuk pembayaran.';
+                    break;
+                case 'cc':
+                    paymentInfo = '\n💳 *Kartu Kredit/Debit*\nMohon kirimkan link pembayaran.';
+                    break;
+            }
+
+            orderDetails += paymentInfo;
+            orderDetails += '\n\n✨ _Pesanan dari website Florist Serenity_ ✨';
+
+            // Encode message untuk WhatsApp - kirim ke ADMIN
+            const encodedMessage = encodeURIComponent(orderDetails);
+            const whatsappURL = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodedMessage}`;
+
+            // Buka WhatsApp ke nomor Admin
+            window.open(whatsappURL, '_blank');
+
+            // Reset form & tutup modal
+            setTimeout(() => {
+                document.getElementById('nameInput').value = '';
+                document.getElementById('phoneInput').value = '';
+                document.getElementById('addressInput').value = '';
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartDisplay();
+                tutupCart();
+                alert('✓ Pesanan Anda berhasil dikirim!\n\nSilakan lanjutkan chat di WhatsApp Admin (0857-3828-1679) untuk konfirmasi pembayaran dan pengiriman.');
+            }, 500);
+        }
+
+        // Get Payment Method Name
+        function getPaymentMethodName(method) {
+            const methods = {
+                'cod': '💵 COD (Cash on Delivery)',
+                'transfer': '🏦 Transfer Bank',
+                'ewallet': '📱 E-Wallet (GCash, Dana, OVO, LinkAja, Gopay)',
+                'qris': '📲 QRIS Scan',
+                'cc': '💳 Kartu Kredit/Debit'
+            };
+            return methods[method] || method;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartDisplay();
+        });
+    </script>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285738281679?text=Halo%20Florist%20Serenity!%20Saya%20ingin%20bertanya%20tentang%20buket%20bunga." class="wa-float" target="_blank" title="Chat WhatsApp">
+        💬
+    </a>
+    <div class="wa-float-tooltip">Chat Admin WhatsApp</div>
+
+</body>
+</html>
